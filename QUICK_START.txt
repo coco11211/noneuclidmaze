@@ -1,0 +1,98 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                   NON-EUCLIDEAN MAZE                             ║
+║                    QUICK START GUIDE                             ║
+╚══════════════════════════════════════════════════════════════════╝
+
+🎮 HOW TO START PLAYING (Windows 11)
+────────────────────────────────────────────────────────────────────
+
+METHOD 1: Double-Click Launcher (Easiest)
+   → Double-click "START_GAME.bat"
+   → Game opens in your browser automatically
+
+METHOD 2: Direct Open
+   → Double-click "index.html"
+   → Opens in your default browser
+
+METHOD 3: Recommended Browser
+   → Right-click "index.html"
+   → Select "Open with" → Choose Chrome or Edge
+   → Best performance in Chrome/Edge
+
+────────────────────────────────────────────────────────────────────
+
+🎯 BASIC CONTROLS
+────────────────────────────────────────────────────────────────────
+   W A S D      → Move around
+   Mouse        → Look around
+   Shift        → Sprint (run faster)
+   E            → Interact (collect items)
+   ESC          → Pause menu
+   Tab          → View map
+
+────────────────────────────────────────────────────────────────────
+
+✨ WHAT TO EXPECT
+────────────────────────────────────────────────────────────────────
+   • Portals that teleport you between spaces
+   • Rooms that are bigger inside than outside
+   • Infinite corridors and impossible geometry
+   • Mind-bending visual effects
+   • Beautiful modern UI
+   • 5 levels of increasing complexity
+
+────────────────────────────────────────────────────────────────────
+
+🎨 FIRST TIME SETUP
+────────────────────────────────────────────────────────────────────
+   1. Start the game using any method above
+   2. Wait for loading screen (5-10 seconds)
+   3. Click "Start Journey" to begin
+   4. Click on the game screen when it starts
+   5. Use mouse and keyboard to navigate
+
+   Tip: Click the game screen to enable mouse look!
+
+────────────────────────────────────────────────────────────────────
+
+⚙️ PERFORMANCE TIPS
+────────────────────────────────────────────────────────────────────
+   • If laggy: Open Settings → Change Quality to "Low"
+   • Close other browser tabs for better performance
+   • Use Chrome or Edge for best results
+   • Make sure your browser is up to date
+
+────────────────────────────────────────────────────────────────────
+
+❓ TROUBLESHOOTING
+────────────────────────────────────────────────────────────────────
+   Problem: Black screen
+   Solution: Refresh page (F5), try different browser
+
+   Problem: Controls not working
+   Solution: Click on game screen, press ESC then resume
+
+   Problem: No sound
+   Solution: Check volume in Settings menu
+
+   Problem: Game won't start
+   Solution: Make sure all 3 files are in the same folder:
+            - index.html
+            - styles.css
+            - app.js
+
+────────────────────────────────────────────────────────────────────
+
+📖 FULL DOCUMENTATION
+────────────────────────────────────────────────────────────────────
+   → See README.md for complete documentation
+   → In-game tutorial available (click "How to Play")
+
+────────────────────────────────────────────────────────────────────
+
+🌟 ENJOY YOUR JOURNEY THROUGH IMPOSSIBLE SPACES! 🌀
+
+Remember: Nothing is as it seems. Space itself is your puzzle.
+Trust the portals. Question your perception. Master the impossible.
+
+════════════════════════════════════════════════════════════════════

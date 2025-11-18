@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non-Euclidean Maze - A Journey Through Impossible Geometry</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+            <div class="logo">
+                <svg viewBox="0 0 200 200" class="logo-svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 100 20 L 180 60 L 180 140 L 100 180 L 20 140 L 20 60 Z"
+                          fill="none" stroke="url(#logoGradient)" stroke-width="3" class="portal-hex"/>
+                    <path d="M 100 50 L 150 75 L 150 125 L 100 150 L 50 125 L 50 75 Z"
+                          fill="url(#logoGradient)" opacity="0.3" class="portal-hex-inner"/>
+                    <circle cx="100" cy="100" r="15" fill="#667eea" class="portal-center"/>
+                </svg>
+            </div>
+            <h1 class="loading-title">NON-EUCLIDEAN MAZE</h1>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loading-progress"></div>
+            </div>
+            <p class="loading-text" id="loading-text">Initializing impossible geometry...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-background"></div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <h1 class="menu-title">NON-EUCLIDEAN MAZE</h1>
+                <p class="menu-subtitle">Navigate Through Impossible Spaces</p>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="menu-btn primary" id="start-game">
+                    <span class="btn-icon">▶</span>
+                    <span>Start Journey</span>
+                </button>
+                <button class="menu-btn" id="level-select">
+                    <span class="btn-icon">◈</span>
+                    <span>Select Level</span>
+                </button>
+                <button class="menu-btn" id="settings-btn">
+                    <span class="btn-icon">⚙</span>
+                    <span>Settings</span>
+                </button>
+                <button class="menu-btn" id="instructions-btn">
+                    <span class="btn-icon">?</span>
+                    <span>How to Play</span>
+                </button>
+            </div>
+
+            <div class="menu-footer">
+                <p>Experience portals, warped spaces, and visual paradoxes</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Select Screen -->
+    <div id="level-select-screen" class="screen">
+        <div class="screen-header">
+            <h2>Select Level</h2>
+            <button class="close-btn" id="close-level-select">✕</button>
+        </div>
+        <div class="level-grid" id="level-grid">
+            <!-- Levels will be dynamically generated -->
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen">
+        <div class="screen-header">
+            <h2>Settings</h2>
+            <button class="close-btn" id="close-settings">✕</button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-group">
+                <h3>Graphics</h3>
+                <div class="setting-item">
+                    <label for="quality-select">Quality:</label>
+                    <select id="quality-select" class="setting-select">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="ultra">Ultra</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="fov-slider">Field of View:</label>
+                    <input type="range" id="fov-slider" min="60" max="110" value="75" class="setting-slider">
+                    <span id="fov-value">75°</span>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="effects-toggle" checked>
+                        Visual Effects
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="particles-toggle" checked>
+                        Particles
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>Audio</h3>
+                <div class="setting-item">
+                    <label for="master-volume">Master Volume:</label>
+                    <input type="range" id="master-volume" min="0" max="100" value="70" class="setting-slider">
+                    <span id="master-volume-value">70%</span>
+                </div>
+                <div class="setting-item">
+                    <label for="music-volume">Music:</label>
+                    <input type="range" id="music-volume" min="0" max="100" value="60" class="setting-slider">
+                    <span id="music-volume-value">60%</span>
+                </div>
+                <div class="setting-item">
+                    <label for="sfx-volume">Sound Effects:</label>
+                    <input type="range" id="sfx-volume" min="0" max="100" value="80" class="setting-slider">
+                    <span id="sfx-volume-value">80%</span>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>Controls</h3>
+                <div class="setting-item">
+                    <label for="mouse-sensitivity">Mouse Sensitivity:</label>
+                    <input type="range" id="mouse-sensitivity" min="0.1" max="2" step="0.1" value="1" class="setting-slider">
+                    <span id="sensitivity-value">1.0</span>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="invert-y" checked>
+                        Invert Y-Axis
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Screen -->
+    <div id="instructions-screen" class="screen">
+        <div class="screen-header">
+            <h2>How to Play</h2>
+            <button class="close-btn" id="close-instructions">✕</button>
+        </div>
+        <div class="instructions-content">
+            <div class="instruction-section">
+                <h3>🎮 Controls</h3>
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <kbd>W A S D</kbd>
+                        <span>Move</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd>Mouse</kbd>
+                        <span>Look Around</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd>Shift</kbd>
+                        <span>Sprint</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd>ESC</kbd>
+                        <span>Pause</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd>E</kbd>
+                        <span>Interact</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd>Tab</kbd>
+                        <span>Map</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instruction-section">
+                <h3>🌀 Non-Euclidean Mechanics</h3>
+                <ul class="instruction-list">
+                    <li><strong>Portals:</strong> Walk through glowing portals to instantly teleport to connected spaces. Look through them to see your destination.</li>
+                    <li><strong>Impossible Rooms:</strong> Some rooms are larger on the inside than they appear from outside. Don't trust your spatial intuition!</li>
+                    <li><strong>Warped Spaces:</strong> Gravity and perspective may shift as you move through curved geometries.</li>
+                    <li><strong>Infinite Corridors:</strong> Experience visual Shepard tones - spaces that seem to ascend or extend forever.</li>
+                    <li><strong>Reality Shifts:</strong> Walking in one direction might bring you back from another. Space itself is non-linear.</li>
+                </ul>
+            </div>
+
+            <div class="instruction-section">
+                <h3>🎯 Objectives</h3>
+                <ul class="instruction-list">
+                    <li>Navigate through increasingly complex impossible geometries</li>
+                    <li>Find the exit portal in each level</li>
+                    <li>Collect optional artifacts hidden in paradoxical spaces</li>
+                    <li>Master the art of thinking in non-Euclidean dimensions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game HUD -->
+    <div id="game-hud" class="hud hidden">
+        <div class="hud-top">
+            <div class="hud-info">
+                <div class="info-item">
+                    <span class="info-label">Level:</span>
+                    <span class="info-value" id="current-level">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Artifacts:</span>
+                    <span class="info-value" id="artifacts-count">0/3</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div class="crosshair"></div>
+            </div>
+            <div class="hud-controls">
+                <button class="hud-btn" id="map-btn" title="Map (Tab)">
+                    <span>🗺️</span>
+                </button>
+                <button class="hud-btn" id="pause-btn" title="Pause (ESC)">
+                    <span>⏸</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="hud-bottom">
+            <div class="hint-text" id="hint-text"></div>
+            <div class="interaction-prompt" id="interaction-prompt">
+                Press <kbd>E</kbd> to interact
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pause-menu" class="overlay-menu hidden">
+        <div class="pause-content">
+            <h2>Paused</h2>
+            <div class="pause-buttons">
+                <button class="menu-btn primary" id="resume-btn">
+                    <span>Resume</span>
+                </button>
+                <button class="menu-btn" id="restart-btn">
+                    <span>Restart Level</span>
+                </button>
+                <button class="menu-btn" id="pause-settings-btn">
+                    <span>Settings</span>
+                </button>
+                <button class="menu-btn" id="exit-btn">
+                    <span>Exit to Menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Overlay -->
+    <div id="map-overlay" class="overlay-menu hidden">
+        <div class="map-content">
+            <div class="map-header">
+                <h3>Spatial Map</h3>
+                <button class="close-btn" id="close-map">✕</button>
+            </div>
+            <div class="map-display">
+                <canvas id="map-canvas"></canvas>
+                <p class="map-warning">⚠️ Non-Euclidean geometry may cause map distortions</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Complete Screen -->
+    <div id="level-complete" class="overlay-menu hidden">
+        <div class="complete-content">
+            <div class="complete-icon">✓</div>
+            <h2>Level Complete!</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Time:</span>
+                    <span class="stat-value" id="completion-time">0:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Artifacts:</span>
+                    <span class="stat-value" id="completion-artifacts">0/3</span>
+                </div>
+            </div>
+            <div class="complete-buttons">
+                <button class="menu-btn primary" id="next-level-btn">
+                    <span>Next Level</span>
+                </button>
+                <button class="menu-btn" id="replay-btn">
+                    <span>Replay</span>
+                </button>
+                <button class="menu-btn" id="complete-menu-btn">
+                    <span>Main Menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Canvas -->
+    <div id="game-container" class="hidden">
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
